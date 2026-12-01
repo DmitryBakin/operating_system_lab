@@ -1,11 +1,8 @@
-
 #include <iostream>
 #include <pthread.h>
 #include <unistd.h>
 #include <string>
 
-// Данные события. Объект не сериализуется,
-// а передаётся между потоками по указателю.
 class Event {
 public:
     int id;
@@ -15,13 +12,11 @@ public:
         : id(id), message(message) {}
 
     void process() {
-        // Обработка события
         std::cout << "Обработка события " << id
                   << ": " << message << std::endl;
     }
 };
 
-// Монитор
 class Monitor {
 private:
     pthread_mutex_t mutex;
