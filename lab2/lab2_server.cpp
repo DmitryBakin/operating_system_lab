@@ -128,7 +128,6 @@ int main(int argc, char* argv[]) {
 
         if (result == -1) {
             if (errno == EINTR) {
-                // pselect() был прерван сигналом. Начинаем новый проход цикла.
                 continue;
             }
             perror("pselect");
@@ -146,11 +145,9 @@ int main(int argc, char* argv[]) {
                 std::cout << "Подключился новый клиент.\n";
 
                 if (client_fd == -1) {
-                    // Свободно место — оставляем этого клиента.
                     client_fd = new_client_fd;
                     std::cout << "Клиент сохранён. Можно отправлять данные.\n";
                 } else {
-                    // Один клиент уже подключён — нового сразу отключаем.
                     std::cout << "Другой клиент уже подключён. Новое соединение закрыто.\n";
                     close(new_client_fd);
                 }
@@ -171,7 +168,6 @@ int main(int argc, char* argv[]) {
                 client_fd = -1;
             } else {
                 if (errno == EINTR) {
-                    // Чтение прервано: оставляем соединение и продолжаем цикл.
                     continue;
                 }
                 perror("recv");
