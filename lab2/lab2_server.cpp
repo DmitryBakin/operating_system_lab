@@ -162,7 +162,6 @@ int main(int argc, char* argv[]) {
             if (received > 0) {
                 std::cout << "Получено байтов: " << received << std::endl;
             } else if (received == 0) {
-                // recv() вернул 0 — клиент корректно закрыл соединение.
                 std::cout << "Клиент отключился.\n";
                 close(monitored_client_fd);
                 client_fd = -1;
