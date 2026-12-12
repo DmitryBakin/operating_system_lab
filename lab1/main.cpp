@@ -39,11 +39,9 @@ public:
         pthread_cond_init(&can_produce, nullptr);
     }
 
-    // Поток-поставщик
     void provide(Event* event) {
         pthread_mutex_lock(&mutex);
 
-        // Ждём завершения предыдущего события
         while (ready || processing) {
             pthread_cond_wait(&can_produce, &mutex);
         }
@@ -59,11 +57,9 @@ public:
         pthread_mutex_unlock(&mutex);
     }
 
-    // Поток-потребитель
     Event* consume() {
         pthread_mutex_lock(&mutex);
 
-        // Ожидаем появления события
         while (!ready) {
             pthread_cond_wait(&can_consume, &mutex);
         }
@@ -76,7 +72,6 @@ public:
 
         pthread_mutex_unlock(&mutex);
 
-        // Обрабатываем данные вне критической секции
         event->process();
 
         pthread_mutex_lock(&mutex);
@@ -105,7 +100,6 @@ const int EVENTS_COUNT = 5;
 
 Monitor monitor;
 
-// Функция потока-поставщика
 void* producer(void*) {
     for (int i = 1; i <= EVENTS_COUNT; ++i) {
         sleep(1);
@@ -120,12 +114,10 @@ void* producer(void*) {
     return nullptr;
 }
 
-// Функция потока-потребителя
 void* consumer(void*) {
     for (int i = 0; i < EVENTS_COUNT; ++i) {
         Event* event = monitor.consume();
 
-        // Потребитель освобождает память
         delete event;
     }
 
