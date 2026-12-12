@@ -95,7 +95,6 @@ static void __exit tsulab_exit(void)
     if (tsulab_wq) {
         pr_info("tsulab: unloading; waiting for queued works\n");
 
-        /* Finish all queued/running work before destroying the queue. */
         flush_workqueue(tsulab_wq);
         destroy_workqueue(tsulab_wq);
         tsulab_wq = NULL;
